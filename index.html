@@ -27,16 +27,17 @@
     <script>
       addEventListener('beforeinstallprompt', function (e) { if (!window.__app) { e.preventDefault(); window.__install = e } })
       ;(async function () {
-        var $ = function (id) { return document.getElementById(id) }, total = 20875705
+        var $ = function (id) { return document.getElementById(id) }, total = 1050361
         try {
-          var r = await fetch('app.a13326c617.js'); if (!r.ok) throw r.status
+          var r = await fetch('app.c003016afe.js'); if (!r.ok) throw r.status
           var parts = [], got = 0, rd = r.body.getReader()
           for (;;) { var c = await rd.read(); if (c.done) break; parts.push(c.value); got += c.value.length
             var p = Math.min(1, got / total); $('bar').style.transform = 'scaleX(' + Math.max(.02, p) + ')'; $('pct').textContent = Math.round(p * 100) + '%'; $('track').setAttribute('aria-valuenow', Math.round(p * 100)) }
           if (got !== total) throw 'short'
           var url = URL.createObjectURL(new Blob(parts, { type: 'text/javascript' }))
           await import(url); window.__app = 1; URL.revokeObjectURL(url)
-          if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js')
+          // รอให้ภาพหน้าแรกมาก่อน แล้วค่อยเก็บทั้งเกมไว้เล่นออฟไลน์
+          if ('serviceWorker' in navigator) setTimeout(function () { navigator.serviceWorker.register('sw.js') }, 4000)
         } catch (e) {
           if (!$('say')) throw e
           $('say').textContent = 'โหลดไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่'; $('pct').textContent = ''
