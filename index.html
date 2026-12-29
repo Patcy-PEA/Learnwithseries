@@ -27,9 +27,9 @@
     <script>
       addEventListener('beforeinstallprompt', function (e) { if (!window.__app) { e.preventDefault(); window.__install = e } })
       ;(async function () {
-        var $ = function (id) { return document.getElementById(id) }, total = 2028785
+        var $ = function (id) { return document.getElementById(id) }, total = 2031719
         try {
-          var r = await fetch('app.9e6ab0251b.js'); if (!r.ok) throw r.status
+          var r = await fetch('app.ee1cbf5ee6.js'); if (!r.ok) throw r.status
           var parts = [], got = 0, rd = r.body.getReader()
           for (;;) { var c = await rd.read(); if (c.done) break; parts.push(c.value); got += c.value.length
             var p = Math.min(1, got / total); $('bar').style.transform = 'scaleX(' + Math.max(.02, p) + ')'; $('pct').textContent = Math.round(p * 100) + '%'; $('track').setAttribute('aria-valuenow', Math.round(p * 100)) }
