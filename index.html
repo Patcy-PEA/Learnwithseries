@@ -25,11 +25,13 @@
   <body style="margin:0">
     <div id="root"><div id="load"><img src="icon-192.png" alt="" /><b>รหัสลับใจเต้น</b><div id="track" role="progressbar" aria-label="กำลังโหลด" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div><p id="say" role="status">กำลังเตรียมกองถ่าย</p><p id="pct" aria-hidden="true"></p></div></div>
     <script>
+      // ภาพที่โหลดพลาด (เน็ตสะดุด) ลองใหม่สองครั้ง ไม่ปล่อยให้ช่องว่างค้าง
+      addEventListener('error', function (e) { var i = e.target, n = +(i.dataset && i.dataset.retry || 0); if (i.tagName !== 'IMG' || n > 1) return; i.dataset.retry = n + 1; setTimeout(function () { i.src = i.src.split('?')[0] + '?r=' + (n + 1) }, 1500 * (n + 1)) }, true)
       addEventListener('beforeinstallprompt', function (e) { if (!window.__app) { e.preventDefault(); window.__install = e } })
       ;(async function () {
-        var $ = function (id) { return document.getElementById(id) }, total = 2033282
+        var $ = function (id) { return document.getElementById(id) }, total = 2033252
         try {
-          var r = await fetch('app.7b1044a42a.js'); if (!r.ok) throw r.status
+          var r = await fetch('app.e323a9c8c0.js'); if (!r.ok) throw r.status
           var parts = [], got = 0, rd = r.body.getReader()
           for (;;) { var c = await rd.read(); if (c.done) break; parts.push(c.value); got += c.value.length
             var p = Math.min(1, got / total); $('bar').style.transform = 'scaleX(' + Math.max(.02, p) + ')'; $('pct').textContent = Math.round(p * 100) + '%'; $('track').setAttribute('aria-valuenow', Math.round(p * 100)) }
